@@ -26,12 +26,12 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 
 ---
 
-## 2026-10-14: Started from the add-on template (repository setup)
+## 2026-11-28: The pages collection is its own add-on (repository setup)
 
-**Decision.** This repository started from `UAMS-Web/statamic-addon-template`. It carries no synced files (`.agents/`, `.claude/`, `.cursor/`) and no `LICENSE`, and `composer.json` has no `license` field.
+**Decision.** `aether-pages` (package `uams-web/aether-pages`, namespace `UAMSWeb\Aether\Pages`) holds the `pages` collection: its blueprint, fieldsets, views and behavior. It started from `UAMS-Web/statamic-addon-template@2b72202` and holds no collection code yet.
 
-**Why.** The shared rules and skills reach a repository by onboarding it to the sync in `UAMS-Web/uams-claude-skills`, not by copying a snapshot that goes stale. The license waits on the general decision from UAMS legal in `UAMS-Web/uams-statamic#261`.
+**Why.** The site's remaining collections move into add-ons so each can be versioned and released on its own, and `pages` is one of them. Its page-builder field is satisfied through `aether-page-builder`, so `aether-pages` and the add-ons that offer blocks share one contract that runs one way.
 
-**Rejected.** Snapshotting the synced files into the template: every new add-on would begin with a stale copy that conflicts with its first sync pull request. Copying a license from an existing add-on: legal has not decided which license applies.
+**Rejected.** Leaving `pages` in the site: it would stay tied to the site's release cycle and keep the page builder's blocks tangled with it. Folding `pages` into `aether-page-builder`: the collection and the builder have different consumers and release rhythms, and a collection add-on that also owned the builder would reintroduce the cycle the one-way contract avoids.
 
-**Companion.** `UAMS-Web/uams-statamic#261`.
+**Companion.** `UAMS-Web/uams-statamic#1606` and `UAMS-Web/uams-statamic#1608`.

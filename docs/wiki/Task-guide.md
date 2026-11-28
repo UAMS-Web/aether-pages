@@ -1,4 +1,4 @@
-Written against v1.4.0.
+Written against the first release (not yet tagged).
 
 <The situation, in a sentence.>
 

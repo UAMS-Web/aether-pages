@@ -1,5 +1,5 @@
 {
-    "name": "statamic-addon-template",
+    "name": "aether-pages",
     "private": true,
     "type": "module",
     "engines": {
