@@ -4,18 +4,26 @@ declare(strict_types=1);
 
 namespace UAMSWeb\Aether\Pages;
 
+use Illuminate\Support\Facades\View;
+use Statamic\Facades\Blueprint;
 use Statamic\Providers\AddonServiceProvider;
 
 /**
  * Service provider for the add-on.
  *
  * The host application discovers it through `extra.laravel.providers` in
- * `composer.json`. Register the add-on's tags, fieldtypes, listeners, routes and
- * the like here, using the properties `AddonServiceProvider` documents, or in
- * `bootAddon()` for anything that needs Statamic booted first.
+ * `composer.json`. The add-on serves the `pages` collection's blueprints, as the
+ * collection's own, and the views its entries render. The collection definition, its
+ * entries and the fieldsets the blueprints import stay with the host and the add-ons
+ * that own them; `docs/DECISIONS.md` records the split.
  */
 class ServiceProvider extends AddonServiceProvider
 {
+    /**
+     * The handle of the collection whose blueprints and views this add-on serves.
+     */
+    public const string COLLECTION = 'pages';
+
     /**
      * The Vite build of the Control Panel assets. `input` and `publicDirectory`
      * must match `vite.config.js`; the built files are committed under
@@ -39,6 +47,26 @@ class ServiceProvider extends AddonServiceProvider
      */
     public function bootAddon(): void
     {
-        // Register the add-on's behavior here
+        // Serve the blueprints as the collection's own, with their handles unchanged
+        Blueprint::addNamespace('collections.'.self::COLLECTION, self::collectionBlueprintPath());
+
+        // Serve the page templates after the host's views, so a host copy wins
+        View::addLocation(self::viewsPath());
+    }
+
+    /**
+     * The directory holding the `pages` collection's blueprints.
+     */
+    public static function collectionBlueprintPath(): string
+    {
+        return __DIR__.'/../resources/collection-blueprints/'.self::COLLECTION;
+    }
+
+    /**
+     * The directory holding the views the `pages` entries render.
+     */
+    public static function viewsPath(): string
+    {
+        return __DIR__.'/../resources/views';
     }
 }

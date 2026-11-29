@@ -1,6 +1,6 @@
 # Aether Pages
 
-The pages collection for UAMS Statamic sites. This add-on will hold the `pages` collection: its blueprint, fieldsets, views and behavior. It is being set up from [`UAMS-Web/statamic-addon-template`](https://github.com/UAMS-Web/statamic-addon-template) and holds no collection code yet; the code moves in under later tickets.
+The pages collection for UAMS Statamic sites. This add-on serves the `pages` collection's seven blueprints (`basic_page`, `child_site_link`, `department_hub`, `landing_page`, `news_home`, `news_springboard` and `posts_category_link`) and the ten views its entries render, with every handle and route unchanged. The collection definition, its entries, the fieldsets the blueprints import and the one-shot content migration stay with the host and the add-ons that own them; [`docs/DECISIONS.md`](docs/DECISIONS.md) records the split.
 
 ## Requirements
 
