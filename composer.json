@@ -1,6 +1,7 @@
 {
     "name": "uams-web/aether-pages",
     "description": "The pages collection for UAMS Statamic sites: its blueprint, fieldsets and behavior.",
+    "license": "MIT",
     "keywords": [
         "statamic",
         "statamic-addon"

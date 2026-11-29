@@ -19,6 +19,10 @@ The package registers itself through `extra.laravel.providers`, so Statamic disc
 php artisan vendor:publish --tag=aether-pages-config
 ```
 
+## License
+
+MIT. See [`LICENSE`](LICENSE).
+
 ## Development
 
 Developing against a host application is covered in [the development guide](docs/DEVELOPMENT.md), and the Packagist and Marketplace steps in [the submission checklist](docs/SUBMISSION.md). The gate is `composer ci`, and the reasoning behind the repository's decisions is in [`docs/DECISIONS.md`](docs/DECISIONS.md).
