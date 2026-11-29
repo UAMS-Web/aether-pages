@@ -28,7 +28,7 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 
 ## 2026-11-28: The pages collection is its own add-on (repository setup)
 
-**Decision.** `aether-pages` (package `uams-web/aether-pages`, namespace `UAMSWeb\Aether\Pages`) holds the `pages` collection: its blueprint, fieldsets, views and behavior. It started from `UAMS-Web/statamic-addon-template@2b72202` and holds no collection code yet.
+**Decision.** `aether-pages` (package `uams-web/aether-pages`, namespace `UAMSWeb\Aether\Pages`) holds the `pages` collection: its blueprint, fieldsets, views and behavior. It started from `UAMS-Web/statamic-addon-template@2b72202` holds no collection code yet, and is MIT licensed like the other add-ons.
 
 **Why.** The site's remaining collections move into add-ons so each can be versioned and released on its own, and `pages` is one of them. Its page-builder field is satisfied through `aether-page-builder`, so `aether-pages` and the add-ons that offer blocks share one contract that runs one way.
 
