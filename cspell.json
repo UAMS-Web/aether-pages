@@ -14,7 +14,33 @@
         }
     ],
     "dictionaries": ["project-words"],
-    "overrides": [],
+    "overrides": [
+        {
+            // Field handles and import names the pages blueprints share with the host's fieldsets. A handle is
+            // data the host's entries are saved under, so it cannot be respelled.
+            "filename": ["**/resources/collection-blueprints/**"],
+            "words": ["aboutness", "livewhale", "uamsweb"]
+        },
+        {
+            // Composer and GitHub names (vendors, packages, actions) the setup and guard scripts name. A package
+            // name is a name, not prose, and cannot be reworded (american-english-prose, first category).
+            "filename": [
+                "**/.github/**",
+                "**/AGENTS.md",
+                "**/docs/DEVELOPMENT.md",
+                "**/rector.php",
+                "**/scripts/**"
+            ],
+            "words": ["cweagans", "flysystem", "mitydigital", "pestphp", "shivammathur", "sitemapamic", "uamswp", "uniqid", "vitest"]
+        },
+        {
+            // Identifier fragments and PHP-Parser token names in the repository's own guard scripts: camel-case
+            // function names (`ungatedJobs`, `scanForAssertNarrowings`), the `\n` of a string escape read as a
+            // word, and the `T_*` token constants a token scan names.
+            "filename": ["**/scripts/**"],
+            "words": ["encapsed", "narrowings", "nparatest", "nullsafe", "ungated", "vararg"]
+        }
+    ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.
     // .claude/, .agents/ and .cursor/ hold the files the sync writes: their spelling is checked at
