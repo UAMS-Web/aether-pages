@@ -1,6 +1,6 @@
 {
     "name": "uams-web/aether-pages",
-    "description": "The pages collection for UAMS Statamic sites: its blueprint, fieldsets and behavior.",
+    "description": "Statamic add-on for UAMS sites: serves the pages collection's seven blueprints and ten views, with every handle unchanged.",
     "license": "MIT",
     "keywords": [
         "statamic",
@@ -34,7 +34,7 @@
     "extra": {
         "statamic": {
             "name": "Aether Pages",
-            "description": "The pages collection for UAMS Statamic sites: its blueprint, fieldsets and behavior."
+            "description": "Statamic add-on for UAMS sites: serves the pages collection's seven blueprints and ten views, with every handle unchanged."
         },
         "laravel": {
             "providers": [
