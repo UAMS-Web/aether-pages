@@ -10,22 +10,30 @@
 # `phpcs` and `phpversion` are the tool and the PHP function the same ci-reusable.yml names (the phpcs job and
 # its inputs, the coverage steps), and `strtolower` is the PHP function inside the Pest mutator name
 # `UnwrapStrtolower` that the pcov-setup skill quotes (UAMS-Web/uams-claude-skills#839).
+# This repository adds `fieldsets` and `fieldtypes` (Statamic's own terms for field groups and field kinds),
+# `Stache` (Statamic's content store), `Testbench` (the package the integration suite boots through) and
+# `paratest` (the parallel test runner the suite runs under): product names with no other spelling.
 ampcode
 cntrl
+fieldsets
+fieldtypes
 frontmatter
 Larastan
 laravel
 Livewire
 multisite
 Packagist
+paratest
 PCOV
 phpcs
 phpstan
 phpunit
 phpversion
 sprintf
+Stache
 Statamic
 strtolower
+Testbench
 UAMS
 wcag
 worktrees
