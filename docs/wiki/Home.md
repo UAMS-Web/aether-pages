@@ -1,25 +1,23 @@
-Aether Pages is the pages collection for UAMS Statamic sites, for the developers and editors who build and maintain them.
+Aether Pages is the pages collection for UAMS Statamic sites, for the developers who build and maintain them.
 
-This wiki holds the documentation: a walkthrough, task guides by role, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-pages#readme) keeps an overview, the requirements and installation.
-
-The pages in this folder are skeletons, one per page shape the `github-wiki` skill describes. Copy each, fill it in, rename it for its subject, and keep Home, the sidebar and the footer listing the same pages under the same labels.
+This wiki holds the documentation: a walkthrough, a task guide, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-pages#readme) keeps an overview, the requirements and installation.
 
 ## Getting started
 
 - [Installation (README)](https://github.com/UAMS-Web/aether-pages#installation): add the package to a Statamic install.
-- [Walkthrough](Walkthrough.md): a first use of the add-on, from nothing to a visible result.
+- [Walkthrough](Walkthrough.md): from an installed add-on to a page entry that renders with the add-on's blueprint and view.
 
 ## Guides
 
-- [Task guide](Task-guide.md): one task, the steps, and the reference it used.
+- [Task guide](Task-guide.md): replace one of the add-on's views with a copy in the site.
 
 ## Troubleshooting
 
-- [Troubleshooting](Troubleshooting.md): one entry per symptom, with its cause and fix.
+- [Troubleshooting](Troubleshooting.md): symptoms a site can show after the add-on is installed, with cause and fix.
 
 ## Reference
 
-- [Reference](Reference.md): every setting, tag, command or permission of one area.
+- [Reference](Reference.md): the seven blueprints, the ten views, and what the add-on leaves to the host.
 
 ## Project
 
