@@ -1,16 +1,40 @@
-Written against the first release (not yet tagged).
+Written against v0.1.0.
 
-<What this area is for.>
+The add-on serves the `pages` collection's blueprints and views with the handles the site already uses. It has no settings: `config/aether-pages.php` is published by `php artisan vendor:publish --tag=aether-pages-config` and holds no keys.
 
-| Key | Values | Default | Effect |
-| --- | --- | --- | --- |
-| `some_key` | `value`, `other` | `value` | <What it does.> |
+## Blueprints
 
-## Example
+The add-on registers these under the `collections.pages` namespace, as the `pages` collection's own.
 
-```php
-// config/aether-pages.php
-return [
-    'some_key' => 'value',
-];
-```
+| Handle | Title |
+| --- | --- |
+| `basic_page` | Basic Page |
+| `child_site_link` | Child Site Link |
+| `department_hub` | Departmental News Hub |
+| `landing_page` | Landing Page |
+| `news_home` | News Home |
+| `news_springboard` | News Springboard |
+| `posts_category_link` | Post Category Link |
+
+## Views
+
+The views live under `pages/`, so an entry template names one as `pages/<handle>`.
+
+| Handle | Source file |
+| --- | --- |
+| `account_forgot_password` | `resources/views/pages/account_forgot_password.antlers.html` |
+| `account_login` | `resources/views/pages/account_login.antlers.html` |
+| `account_profile` | `resources/views/pages/account_profile.antlers.html` |
+| `account_register` | `resources/views/pages/account_register.antlers.html` |
+| `category_index` | `resources/views/pages/category_index.antlers.html` |
+| `default` | `resources/views/pages/default.antlers.html` |
+| `department_hub` | `resources/views/pages/department_hub.antlers.html` |
+| `news_home` | `resources/views/pages/news_home.antlers.html` |
+| `news_springboard` | `resources/views/pages/news_springboard.antlers.html` |
+| `page_landing` | `resources/views/pages/page_landing.antlers.html` |
+
+The add-on's views folder is added after the site's, so a site view with the same name wins. See the [Task guide](Task-guide.md).
+
+## What stays with the host
+
+The add-on does not hold the collection definition, the entries, the fieldsets the blueprints import, the partials the views render through, or the one-shot content migration. The blueprints import fieldsets such as `page_builder` and the SEO and navigation fieldsets, and the views render through partials such as `layout/article`, all of which the site provides. The decision is recorded in [the decision log](https://github.com/UAMS-Web/aether-pages/blob/main/docs/DECISIONS.md).
