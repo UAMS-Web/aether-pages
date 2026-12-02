@@ -1,4 +1,4 @@
-Written against v0.1.0.
+Written against v0.1.1.
 
 The add-on serves the `pages` collection's blueprints and views with the handles the site already uses. It has no settings: `config/aether-pages.php` is published by `php artisan vendor:publish --tag=aether-pages-config` and holds no keys.
 
