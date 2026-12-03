@@ -6,6 +6,7 @@ The pages collection for UAMS Statamic sites. This add-on serves the `pages` col
 
 - PHP 8.4 or later
 - Statamic 6.35 or later
+- [`uams-web/aether-page-builder`](https://github.com/UAMS-Web/aether-page-builder), which Composer installs with this package
 
 ## Installation
 

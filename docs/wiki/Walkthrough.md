@@ -1,8 +1,8 @@
-Written against v0.1.2.
+Written against v0.1.3.
 
 By the end of this page a `pages` entry in the Control Panel offers the add-on's blueprints, and a view the add-on serves renders for it.
 
-It assumes the add-on is installed (see [Installation (README)](https://github.com/UAMS-Web/aether-pages#installation)) in a Statamic 6 site that already defines a `pages` collection, together with the fieldsets and page builder the blueprints import (see [Reference](Reference.md#what-stays-with-the-host)).
+It assumes the add-on is installed (see [Installation (README)](https://github.com/UAMS-Web/aether-pages#installation)) in a Statamic 6 site that already defines a `pages` collection, together with the fieldsets the blueprints import from the site (see [Reference](Reference.md#what-stays-with-the-host)).
 
 ## 1. Check the blueprints
 

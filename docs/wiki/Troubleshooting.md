@@ -1,4 +1,4 @@
-Written against v0.1.2.
+Written against v0.1.3.
 
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
@@ -16,12 +16,16 @@ A page renders the add-on's markup although the site has a copy of the view, or 
 
 ## A blueprint fails to load a fieldset
 
-A blueprint of the `pages` collection names a fieldset the site does not define (for example `page_builder`, or an SEO or navigation fieldset).
+A blueprint of the `pages` collection names a fieldset the site does not define (for example an SEO or navigation fieldset).
 
-**Cause:** the add-on serves the blueprints but not the fieldsets they import. The site provides them.
+**Cause:** the add-on serves the blueprints but not most of the fieldsets they import. The page builder fieldset comes with `uams-web/aether-page-builder`; the site provides the rest.
 
 **Fix:** add the missing fieldset to the site, or install the add-on that provides it. See [what stays with the host](Reference.md#what-stays-with-the-host).
 
 ## Fixed
 
-Problems fixed in a release stay here, with the release that fixed them, instead of being deleted. None yet.
+Problems fixed in a release stay here, with the release that fixed them, instead of being deleted.
+
+### `landing_page` named a `page_builder` fieldset the site did not have
+
+Fixed in v0.1.3. Earlier releases imported the fieldset by its bare handle, which resolves only from the site's own `resources/fieldsets`.

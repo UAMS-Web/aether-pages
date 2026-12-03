@@ -1,4 +1,4 @@
-Written against v0.1.2.
+Written against v0.1.3.
 
 The add-on serves the `pages` collection's blueprints and views with the handles the site already uses. It has no settings: `config/aether-pages.php` is published by `php artisan vendor:publish --tag=aether-pages-config` and holds no keys.
 
@@ -37,4 +37,4 @@ The add-on's views folder is added after the site's, so a site view with the sam
 
 ## What stays with the host
 
-The add-on does not hold the collection definition, the entries, the fieldsets the blueprints import, the partials the views render through, or the one-shot content migration. The blueprints import fieldsets such as `page_builder` and the SEO and navigation fieldsets, and the views render through partials such as `layout/article`, all of which the site provides. The decision is recorded in [the decision log](https://github.com/UAMS-Web/aether-pages/blob/main/docs/DECISIONS.md).
+The add-on does not hold the collection definition, the entries, the fieldsets the blueprints import, the partials the views render through, or the one-shot content migration. The page builder fieldset comes from `uams-web/aether-page-builder`, which this add-on requires and `landing_page` imports as `aether-page-builder::page_builder`. The blueprints also import fieldsets such as the SEO and navigation fieldsets, and the views render through partials such as `layout/article`, all of which the site provides. The decision is recorded in [the decision log](https://github.com/UAMS-Web/aether-pages/blob/main/docs/DECISIONS.md).
