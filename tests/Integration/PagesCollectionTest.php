@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\View;
 use Illuminate\View\FileViewFinder;
 use Statamic\Facades\Blueprint;
+use Statamic\Facades\Fieldset;
 use Statamic\Fields\Blueprint as FieldsBlueprint;
 use UAMSWeb\Aether\Pages\ServiceProvider;
 
@@ -78,4 +79,32 @@ it('ships exactly the files the provider serves', function (): void {
 
     // Expect the counts the move recorded: 7 blueprints and 10 views
     expect($blueprints)->toHaveCount(7)->and($views)->toHaveCount(10);
+});
+
+it('imports the landing page builder field from the page builder add-on, with no host fieldset', function (): void {
+    // Collect every fieldset the blueprint imports, without resolving the host's own
+    /** @var FieldsBlueprint $blueprint */
+    $blueprint = Blueprint::in('collections.pages')->get('landing_page');
+    $imports = [];
+    $contents = $blueprint->contents();
+    array_walk_recursive($contents, function (mixed $value, int|string $key) use (&$imports): void {
+        if ($key === 'import') {
+            $imports[] = $value;
+        }
+    });
+
+    // Expect the host to define no `page_builder` fieldset, so a bare import could not resolve
+    expect(Fieldset::find('page_builder'))->toBeNull()
+        ->and($imports)->toContain('aether-page-builder::page_builder')
+        ->and($imports)->not->toContain('page_builder');
+
+    // Resolve the namespaced import the blueprint names
+    $fieldset = Fieldset::find('aether-page-builder::page_builder');
+
+    // Expect the add-on's fieldset to carry the page builder field
+    expect($fieldset)->not->toBeNull();
+
+    /** @var list<array{handle: string}> $fields */
+    $fields = $fieldset?->contents()['fields'] ?? [];
+    expect(array_column($fields, 'handle'))->toContain('page_builder');
 });
