@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace UAMSWeb\Aether\Pages\Tests;
 
 use Illuminate\Foundation\Application;
+use Statamic\Facades\Fieldset;
 use Statamic\Testing\AddonTestCase;
+use UAMSWeb\Aether\PageBuilder\ServiceProvider as PageBuilderServiceProvider;
 use UAMSWeb\Aether\Pages\ServiceProvider;
 
 /**
@@ -49,6 +51,18 @@ abstract class TestCase extends AddonTestCase
         if ($path !== null) {
             $app['config']->set('cache.stores.outpost.path', $path);
         }
+    }
+
+    /**
+     * Serve the page builder add-on's fieldsets under their namespace, as a host that installs it does,
+     * so the `aether-page-builder::` imports in this add-on's blueprints resolve.
+     */
+    #[\Override]
+    protected function setUp(): void
+    {
+        // Boot first, then give the fieldset repository the namespace
+        parent::setUp();
+        Fieldset::addNamespace('aether-page-builder', \dirname((string) new \ReflectionClass(PageBuilderServiceProvider::class)->getFileName(), 2).'/resources/fieldsets');
     }
 
     /**
