@@ -1,4 +1,4 @@
-Written against v0.1.1.
+Written against v0.1.2.
 
 A site needs one of the add-on's page views to look different, without changing the add-on.
 
