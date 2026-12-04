@@ -15,16 +15,23 @@
 # `paratest` (the parallel test runner the suite runs under): product names with no other spelling.
 ampcode
 cntrl
+esac
 fieldsets
 fieldtypes
 frontmatter
+gsub
+inrun
+inscore
+intests
 Larastan
 laravel
 Livewire
 multisite
 Packagist
 paratest
+PATHEXT
 PCOV
+perfile
 phpcs
 phpstan
 phpunit
