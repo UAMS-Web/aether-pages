@@ -108,3 +108,59 @@ it('imports the landing page builder field from the page builder add-on, with no
     $fields = $fieldset?->contents()['fields'] ?? [];
     expect(array_column($fields, 'handle'))->toContain('page_builder');
 });
+
+it('points the basic page content field at the page builder add-on, with no host fieldset', function (): void {
+    // Collect every field reference the blueprint makes, without resolving the host's own
+    /** @var FieldsBlueprint $blueprint */
+    $blueprint = Blueprint::in('collections.pages')->get('basic_page');
+    $references = [];
+    $contents = $blueprint->contents();
+    array_walk_recursive($contents, function (mixed $value, int|string $key) use (&$references): void {
+        if ($key === 'field' && is_string($value)) {
+            $references[] = $value;
+        }
+    });
+
+    // Expect the host to define no `uamsweb_common` fieldset, so a bare reference could not resolve
+    expect(Fieldset::find('uamsweb_common'))->toBeNull()
+        ->and($references)->toContain('aether-page-builder::article_with_sets.article_with_sets')
+        ->and($references)->not->toContain('uamsweb_common.article_with_sets');
+
+    // Resolve the namespaced fieldset the reference names
+    $fieldset = Fieldset::find('aether-page-builder::article_with_sets');
+
+    // Expect it to carry the field under the same handle, as the add-on's own fieldtype
+    expect($fieldset)->not->toBeNull();
+
+    /** @var list<array{handle: string, field: array{type: string}}> $fields */
+    $fields = $fieldset?->contents()['fields'] ?? [];
+    expect(array_column($fields, 'handle'))->toBe(['article_with_sets'])
+        ->and($fields[0]['field']['type'] ?? null)->toBe('aether_article_with_sets');
+});
+
+it('resolves every namespaced field reference in the blueprints to a field the add-on serves', function (): void {
+    // Collect the `field:` references, across all seven blueprints, that name an add-on namespace
+    $references = [];
+    foreach (PAGES_BLUEPRINT_HANDLES as $handle) {
+        /** @var FieldsBlueprint $blueprint */
+        $blueprint = Blueprint::in('collections.pages')->get($handle);
+        $contents = $blueprint->contents();
+        array_walk_recursive($contents, function (mixed $value, int|string $key) use (&$references): void {
+            if ($key === 'field' && is_string($value) && str_contains($value, '::')) {
+                $references[] = $value;
+            }
+        });
+    }
+
+    // Expect at least the basic page's reference, so an empty walk cannot pass
+    expect($references)->toContain('aether-page-builder::article_with_sets.article_with_sets');
+
+    // Expect each to name a fieldset that resolves and a handle that fieldset carries
+    foreach ($references as $reference) {
+        [$fieldsetHandle, $fieldHandle] = explode('.', $reference, 2);
+
+        /** @var list<array{handle: string}> $fields */
+        $fields = Fieldset::find($fieldsetHandle)?->contents()['fields'] ?? [];
+        expect(array_column($fields, 'handle'))->toContain($fieldHandle);
+    }
+});

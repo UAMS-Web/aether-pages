@@ -17,8 +17,8 @@
     "overrides": [
         {
             // Field handles and import names the pages blueprints share with the host's fieldsets. A handle is
-            // data the host's entries are saved under, so it cannot be respelled.
-            "filename": ["**/resources/collection-blueprints/**"],
+            // data the host's entries are saved under, so it cannot be respelled. The collection test quotes them.
+            "filename": ["**/resources/collection-blueprints/**", "**/tests/Integration/PagesCollectionTest.php"],
             "words": ["aboutness", "livewhale", "uamsweb"]
         },
         {
