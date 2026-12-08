@@ -8,10 +8,8 @@
 	forms; the split between what the RECORD carries and what this FORM asks for is its
 	recommendation rather than a fresh opinion:
 
-	  username    ON. Two of the three source forms collect it, and it cannot be derived
-	              from an email address. It does NOT authenticate — `statamic.users.login_type`
-	              is unset, so Statamic signs people in on email — which is why its help text
-	              says so rather than leaving a visitor to assume it is their login.
+	The form collects name, email and password. It asks for no separate handle: members sign up
+	with the email address alone (UAMS-Web/uams-statamic#1695).
 
 	`member:register_form` emits the <form>, action, method and CSRF itself, so only the
 	fields belong here. #}}
@@ -43,16 +41,6 @@
 					<label class="form-label" for="register-name">Name</label>
 					<input class="form-control" id="register-name" type="text" name="name"
 						value="{{ old:name | entities }}" autocomplete="name" required>
-				</div>
-
-				<div class="mb-3">
-					<label class="form-label" for="register-username">Username</label>
-					<input class="form-control" id="register-username" type="text" name="username"
-						value="{{ old:username | entities }}" autocomplete="username"
-						aria-describedby="register-username-help">
-					<div class="form-text" id="register-username-help">
-						A display name for your account. You sign in with your email address, not this.
-					</div>
 				</div>
 
 				<div class="mb-3">
