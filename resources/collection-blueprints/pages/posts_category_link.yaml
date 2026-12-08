@@ -38,7 +38,7 @@ tabs:
         fields:
           -
             handle: status_and_visibility
-            field: uamsweb_common_status.status_and_visibility
+            field: aether-shared::uamsweb_common_status.status_and_visibility
             config:
               localizable: false
               options:

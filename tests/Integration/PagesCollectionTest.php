@@ -153,7 +153,8 @@ it('resolves every namespaced field reference in the blueprints to a field the a
     }
 
     // Expect at least the basic page's reference, so an empty walk cannot pass
-    expect($references)->toContain('aether-page-builder::article_with_sets.article_with_sets');
+    expect($references)->toContain('aether-page-builder::article_with_sets.article_with_sets')
+        ->and($references)->toContain('aether-shared::uamsweb_common_status.status_and_visibility');
 
     // Expect each to name a fieldset that resolves and a handle that fieldset carries
     foreach ($references as $reference) {
@@ -163,4 +164,27 @@ it('resolves every namespaced field reference in the blueprints to a field the a
         $fields = Fieldset::find($fieldsetHandle)?->contents()['fields'] ?? [];
         expect(array_column($fields, 'handle'))->toContain($fieldHandle);
     }
+});
+
+it('points every status field reference at the shared add-on, with no bare reference left', function (): void {
+    // Collect every `field:` reference across all seven blueprints, resolving none of them
+    $references = [];
+    foreach (PAGES_BLUEPRINT_HANDLES as $handle) {
+        /** @var FieldsBlueprint $blueprint */
+        $blueprint = Blueprint::in('collections.pages')->get($handle);
+        $contents = $blueprint->contents();
+        array_walk_recursive($contents, function (mixed $value, int|string $key) use (&$references): void {
+            if ($key === 'field' && is_string($value)) {
+                $references[] = $value;
+            }
+        });
+    }
+
+    // Expect the four status handles to be reached only through the shared add-on's namespace
+    $bare = array_filter($references, static fn (string $reference): bool => str_starts_with($reference, 'uamsweb_common_status.'));
+    expect(array_values($bare))->toBe([])
+        ->and(array_count_values($references)['aether-shared::uamsweb_common_status.status_and_visibility'] ?? 0)->toBe(4)
+        ->and(array_count_values($references)['aether-shared::uamsweb_common_status.password_protected'] ?? 0)->toBe(2)
+        ->and(array_count_values($references)['aether-shared::uamsweb_common_status.visibility_password'] ?? 0)->toBe(2)
+        ->and(array_count_values($references)['aether-shared::uamsweb_common_status.is_password_hashed'] ?? 0)->toBe(2);
 });
