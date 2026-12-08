@@ -1,4 +1,4 @@
-Written against v0.1.4.
+Written against v0.1.5.
 
 The add-on serves the `pages` collection's blueprints and views with the handles the site already uses. It has no settings: `config/aether-pages.php` is published by `php artisan vendor:publish --tag=aether-pages-config` and holds no keys.
 
@@ -37,4 +37,4 @@ The add-on's views folder is added after the site's, so a site view with the sam
 
 ## What stays with the host
 
-The add-on does not hold the collection definition, the entries, the fieldsets the blueprints import, the partials the views render through, or the one-shot content migration. Two fieldsets come from `uams-web/aether-page-builder`, which this add-on requires: `landing_page` imports `aether-page-builder::page_builder`, and the `content` field of `basic_page` is `aether-page-builder::article_with_sets.article_with_sets`. The blueprints also import fieldsets such as the SEO and navigation fieldsets, and the views render through partials such as `layout/article`, all of which the site provides. The decision is recorded in [the decision log](https://github.com/UAMS-Web/aether-pages/blob/main/docs/DECISIONS.md).
+The add-on does not hold the collection definition, the entries, the fieldsets the blueprints import, the partials the views render through, or the one-shot content migration. Two fieldsets come from `uams-web/aether-page-builder`, which this add-on requires: `landing_page` imports `aether-page-builder::page_builder`, and the `content` field of `basic_page` is `aether-page-builder::article_with_sets.article_with_sets`. The four status fields (`status_and_visibility`, `password_protected`, `visibility_password` and `is_password_hashed`) are `aether-shared::` references to the shared status fieldset, served by `uams-web/aether-shared`, which this add-on requires at `>=0.8 <1.0` (since v0.1.5). The blueprints also import fieldsets such as the SEO and navigation fieldsets, and the views render through partials such as `layout/article`, all of which the site provides. The decision is recorded in [the decision log](https://github.com/UAMS-Web/aether-pages/blob/main/docs/DECISIONS.md).

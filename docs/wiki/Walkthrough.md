@@ -1,4 +1,4 @@
-Written against v0.1.4.
+Written against v0.1.5.
 
 By the end of this page a `pages` entry in the Control Panel offers the add-on's blueprints, and a view the add-on serves renders for it.
 
