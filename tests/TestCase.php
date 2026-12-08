@@ -9,6 +9,7 @@ use Statamic\Facades\Fieldset;
 use Statamic\Testing\AddonTestCase;
 use UAMSWeb\Aether\PageBuilder\ServiceProvider as PageBuilderServiceProvider;
 use UAMSWeb\Aether\Pages\ServiceProvider;
+use UAMSWeb\Aether\Shared\ServiceProvider as SharedServiceProvider;
 
 /**
  * Base class for the Integration suite: boots a minimal Statamic through
@@ -54,8 +55,9 @@ abstract class TestCase extends AddonTestCase
     }
 
     /**
-     * Serve the page builder add-on's fieldsets under their namespace, as a host that installs it does,
-     * so the `aether-page-builder::` imports in this add-on's blueprints resolve.
+     * Serve the page builder and shared add-ons' fieldsets under their namespaces, as a host that installs
+     * them does, so the `aether-page-builder::` and `aether-shared::` references in this add-on's
+     * blueprints resolve.
      */
     #[\Override]
     protected function setUp(): void
@@ -63,6 +65,7 @@ abstract class TestCase extends AddonTestCase
         // Boot first, then give the fieldset repository the namespace
         parent::setUp();
         Fieldset::addNamespace('aether-page-builder', \dirname((string) new \ReflectionClass(PageBuilderServiceProvider::class)->getFileName(), 2).'/resources/fieldsets');
+        Fieldset::addNamespace('aether-shared', \dirname((string) new \ReflectionClass(SharedServiceProvider::class)->getFileName(), 2).'/resources/fieldsets');
     }
 
     /**
