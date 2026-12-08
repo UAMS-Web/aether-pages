@@ -45,16 +45,6 @@
 						value="{{ old:name ?? name | entities }}" autocomplete="name" required>
 				</div>
 
-				<div class="mb-3">
-					<label class="form-label" for="profile-username">Username</label>
-					<input class="form-control" id="profile-username" type="text" name="username"
-						value="{{ old:username ?? username | entities }}" autocomplete="username"
-						aria-describedby="profile-username-help">
-					<div class="form-text" id="profile-username-help">
-						A display name for your account. You sign in with your email address, not this.
-					</div>
-				</div>
-
 				<button type="submit" class="btn btn-primary">Save details</button>
 			{{ /member:profile_form }}
 
