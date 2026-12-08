@@ -1,5 +1,3 @@
-Written against v0.1.5.
-
 A site needs one of the add-on's page views to look different, without changing the add-on.
 
 ## Steps

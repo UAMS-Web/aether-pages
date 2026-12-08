@@ -1,5 +1,3 @@
-Written against v0.1.5.
-
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
 - [The site's own view is not used, or the add-on's is](#the-sites-own-view-is-not-used-or-the-add-ons-is)
