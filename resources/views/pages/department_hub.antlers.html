@@ -75,19 +75,32 @@
 
 				{{ /if }}
 
-				{{# Derived leadership / people zone (UAMS-Web/uams-statamic-archive#1557) — the reliable spine. #}}
+				{{# Derived leadership / people zone (UAMS-Web/uams-statamic-archive#1557) — the reliable spine.
+				    A person switched to "Editors Only" is left out for every reader, because a
+				    statically cached page rendered for an editor is served to everyone. #}}
+				{{ $has_listed_leader = null }}
 				{{ if has_people }}
+					{{ leadership }}
+						{{ unless editors_only }}
+							{{ $has_listed_leader = true }}
+						{{ /unless }}
+					{{ /leadership }}
+				{{ /if }}
+
+				{{ if $has_listed_leader }}
 					<section class="hub-people">
 						<h2 class="hub-people-heading">Leadership</h2>
 						<ul class="hub-people-list">
 							{{ leadership }}
-								<li class="hub-person">
-									{{ if url }}
-										<a href="{{ url }}">{{ title | sanitize }}</a>
-									{{ else }}
-										{{ title | sanitize }}
-									{{ /if }}
-								</li>
+								{{ unless editors_only }}
+									<li class="hub-person">
+										{{ if url }}
+											<a href="{{ url }}">{{ title | sanitize }}</a>
+										{{ else }}
+											{{ title | sanitize }}
+										{{ /if }}
+									</li>
+								{{ /unless }}
 							{{ /leadership }}
 						</ul>
 					</section>

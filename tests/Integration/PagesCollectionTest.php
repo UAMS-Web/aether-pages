@@ -154,7 +154,7 @@ it('resolves every namespaced field reference in the blueprints to a field the a
 
     // Expect at least the basic page's reference, so an empty walk cannot pass
     expect($references)->toContain('aether-page-builder::article_with_sets.article_with_sets')
-        ->and($references)->toContain('aether-shared::uamsweb_common_status.status_and_visibility');
+        ->and($references)->toContain('aether-shared::uamsweb_common_status.editors_only');
 
     // Expect each to name a fieldset that resolves and a handle that fieldset carries
     foreach ($references as $reference) {
@@ -183,8 +183,28 @@ it('points every status field reference at the shared add-on, with no bare refer
     // Expect the four status handles to be reached only through the shared add-on's namespace
     $bare = array_filter($references, static fn (string $reference): bool => str_starts_with($reference, 'uamsweb_common_status.'));
     expect(array_values($bare))->toBe([])
-        ->and(array_count_values($references)['aether-shared::uamsweb_common_status.status_and_visibility'] ?? 0)->toBe(4)
+        ->and(array_count_values($references)['aether-shared::uamsweb_common_status.editors_only'] ?? 0)->toBe(4)
         ->and(array_count_values($references)['aether-shared::uamsweb_common_status.password_protected'] ?? 0)->toBe(2)
         ->and(array_count_values($references)['aether-shared::uamsweb_common_status.visibility_password'] ?? 0)->toBe(2)
         ->and(array_count_values($references)['aether-shared::uamsweb_common_status.is_password_hashed'] ?? 0)->toBe(2);
+});
+
+it('leaves no blueprint naming the removed status fields, and gives each former one the "Editors Only" switch', function (): void {
+    // Read each blueprint's full contents, so a handle, a reference and a condition are all covered
+    $switched = [];
+    foreach (PAGES_BLUEPRINT_HANDLES as $handle) {
+        /** @var FieldsBlueprint $blueprint */
+        $blueprint = Blueprint::in('collections.pages')->get($handle);
+        $contents = json_encode($blueprint->contents(), JSON_THROW_ON_ERROR);
+
+        expect($contents)->not->toContain('status_and_visibility')
+            ->and($contents)->not->toContain('date_scheduled');
+
+        if (str_contains($contents, 'aether-shared::uamsweb_common_status.editors_only')) {
+            $switched[] = $handle;
+        }
+    }
+
+    // Expect the four blueprints that had "Status and Visibility" to carry the switch
+    expect($switched)->toEqualCanonicalizing(['basic_page', 'landing_page', 'child_site_link', 'posts_category_link']);
 });
