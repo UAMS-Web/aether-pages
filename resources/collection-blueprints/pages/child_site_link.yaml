@@ -34,23 +34,10 @@ tabs:
         display: 'Status and Visibility'
         fields:
           -
-            handle: status_and_visibility
-            field: aether-shared::uamsweb_common_status.status_and_visibility
+            handle: editors_only
+            field: aether-shared::uamsweb_common_status.editors_only
             config:
               localizable: false
-              options:
-                -
-                  key: draft
-                  value: "Draft\_— Not ready to publish"
-                -
-                  key: pending
-                  value: "Pending\_— Waiting for review before publishing"
-                -
-                  key: private
-                  value: "Private\_— Only visible to site admins and editors"
-                -
-                  key: published
-                  value: "Published\_— Visible to everyone"
       -
         display: Meta
         fields:
