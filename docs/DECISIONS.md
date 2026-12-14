@@ -45,3 +45,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Moving `MigratePagesFeaturedImage` and its migrator: a one-shot command whose run is complete, which would ship dead code in a versioned add-on. Moving the shared fieldsets: they are imported by the clinical blueprints and are not pages code. Registering the views ahead of the host's: it would change what renders before the host deletes its copies.
 
 **Companion.** `UAMS-Web/uams-statamic#1606`, `UAMS-Web/aether-pages#5`.
+
+## 2026-12-14: The `statamic/cms` floor is `^6.43.2` (UAMS-Web/aether-pages#107)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`, as every repository in the organization does.
+
+**Why.** `uams-web/patches-statamic-cms` pins an exact 6.43 release and the version in use is on the 6.43 line or later, so the older releases `^6.35` allowed were not tested.
+
+**Rejected.** Keeping `^6.35`: it promises installs on releases that nothing tests.
+
+**Companion.** `UAMS-Web/aether-pages#107`.
