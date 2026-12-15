@@ -33,6 +33,10 @@ The views live under `pages/`, so an entry template names one as `pages/<handle>
 
 The add-on's views folder is added after the site's, so a site view with the same name wins. See the [Task guide](Task-guide.md).
 
+## Scheduled publishing
+
+The add-on registers the `pages` collection with the scheduled-publishing registry of `uams-web/aether-publishing`, which it requires at `^0.4`. A site does not register `pages` itself.
+
 ## What stays with the host
 
 The add-on does not hold the collection definition, the entries, the fieldsets the blueprints import, the partials the views render through, or the one-shot content migration. Two fieldsets come from `uams-web/aether-page-builder`, which this add-on requires: `landing_page` imports `aether-page-builder::page_builder`, and the `content` field of `basic_page` is `aether-page-builder::article_with_sets.article_with_sets`. The four status fields (`editors_only`, `password_protected`, `visibility_password` and `is_password_hashed`) are `aether-shared::` references to the shared status fieldset, served by `uams-web/aether-shared`, which this add-on requires at `^0.14` (since v0.2.0). The blueprints also import fieldsets such as the SEO and navigation fieldsets, and the views render through partials such as `layout/article`, all of which the site provides. The decision is recorded in [the decision log](https://github.com/UAMS-Web/aether-pages/blob/main/docs/DECISIONS.md).

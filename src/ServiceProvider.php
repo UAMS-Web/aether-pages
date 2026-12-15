@@ -7,6 +7,7 @@ namespace UAMSWeb\Aether\Pages;
 use Illuminate\Support\Facades\View;
 use Statamic\Facades\Blueprint;
 use Statamic\Providers\AddonServiceProvider;
+use UAMSWeb\Aether\Publishing\ScheduledPublishingCollections;
 
 /**
  * Service provider for the add-on.
@@ -41,6 +42,17 @@ class ServiceProvider extends AddonServiceProvider
         ],
         'publicDirectory' => 'resources/dist',
     ];
+
+    /**
+     * Name the collection for scheduled publishing, while providers register, as the registry
+     * asks.
+     */
+    #[\Override]
+    public function register(): void
+    {
+        // Have `uams-web/aether-publishing` schedule this collection's entries
+        $this->app->make(ScheduledPublishingCollections::class)->register(self::COLLECTION);
+    }
 
     /**
      * Boot the add-on once Statamic has booted.
