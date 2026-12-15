@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Statamic\Facades\Addon;
 use UAMSWeb\Aether\Pages\ServiceProvider;
+use UAMSWeb\Aether\Publishing\ScheduledPublishingCollections;
 
 /**
  * The add-on boots inside a minimal Statamic.
@@ -13,6 +14,11 @@ use UAMSWeb\Aether\Pages\ServiceProvider;
 it('is discovered by Statamic as an add-on', function (): void {
     // Expect the add-on among those Statamic booted
     expect(Addon::all()->map->package()->all())->toContain('uams-web/aether-pages');
+});
+
+it('registers the pages collection for scheduled publishing', function (): void {
+    // Expect the handle in the registry the scheduled-publishing job reads, one time
+    expect(app(ScheduledPublishingCollections::class)->all())->toBe(['pages']);
 });
 
 it('publishes its config file under the tag the README names', function (): void {
