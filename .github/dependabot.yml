@@ -34,6 +34,9 @@ updates:
     # 6.43.x until the Statamic Forms 2.0 questions are settled. Updates through 6.43.x still
     # arrive; 6.44.0 and later are ignored. Remove this entry to resume updates. An ignored
     # dependency also leaves its group, so `statamic/cms` updates are not grouped meanwhile.
+    # This entry does not stop another package's update from moving it: Dependabot updates with
+    # `--with-all-dependencies`, which did that in #90. `tests/Unit/DependencyHoldTest.php` fails such
+    # a pull request (#93); remove it together with this entry.
     ignore:
       - dependency-name: statamic/cms
         versions:

@@ -55,3 +55,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Keeping `^6.35`: it promises installs on releases that nothing tests.
 
 **Companion.** `UAMS-Web/aether-pages#107`.
+
+## 2026-12-14: A test holds `composer.lock` below `statamic/cms` 6.44.0 (UAMS-Web/aether-pages#93)
+
+**Decision.** `tests/Unit/DependencyHoldTest.php` fails when the locked `statamic/cms` is 6.44.0 or later. The Dependabot `ignore` entry stays.
+
+**Why.** Dependabot updates with `--with-all-dependencies`, so updating a package that requires `statamic/cms` can move it past an ignored version, as it did in #90. A failing test stops that pull request from merging.
+
+**Rejected.** A `conflict` or a narrower `require` in `composer.json`: either would also bind every site that installs the add-on. Leaving the hold to review: the move in #90 passed every check.
+
+**Companion.** `UAMS-Web/aether-pages#93`.
