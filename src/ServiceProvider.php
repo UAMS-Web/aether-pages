@@ -50,8 +50,6 @@ class ServiceProvider extends AddonServiceProvider
     #[\Override]
     public function register(): void
     {
-        parent::register();
-
         // Have `uams-web/aether-publishing` schedule this collection's entries
         $this->app->make(ScheduledPublishingCollections::class)->register(self::COLLECTION);
     }
