@@ -28,15 +28,16 @@ function viteBuildProperty(): array
         /**
          * The provider's Vite configuration.
          *
-         * @return array{input: list<string>, publicDirectory: string} The provider's `$vite` property, unchanged.
+         * @return array{input: list<string>, publicDirectory: string}|null The provider's `$vite` property, unchanged.
          */
-        public function vite(): array
+        public function vite(): ?array
         {
             return $this->vite;
         }
     };
 
-    return $probe->vite();
+    // Fail loudly when the constructor left the property unset
+    return $probe->vite() ?? throw new RuntimeException('The provider sets no Vite configuration.');
 }
 
 /**
