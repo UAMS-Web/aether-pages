@@ -59,8 +59,8 @@
         "php": "^8.4",
         "statamic/cms": "^6.43.2",
         "uams-web/aether-page-builder": ">=0.1 <1.0",
-        "uams-web/aether-publishing": "^0.4",
-        "uams-web/aether-shared": "^0.14"
+        "uams-web/aether-publishing": ">=0.5.1 <1.0",
+        "uams-web/aether-shared": ">=0.15.0 <1.0"
     },
     "require-dev": {
         "cweagans/composer-patches": "^2.0",
@@ -78,7 +78,7 @@
     "config": {
         "sort-packages": true,
         "platform": {
-            "php": "8.4.27"
+            "php": "8.4.28"
         },
         "allow-plugins": {
             "cweagans/composer-patches": true,
