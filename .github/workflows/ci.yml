@@ -69,6 +69,7 @@ jobs:
     if: vars.RUN_REMOTE_CI != 'false'
     with:
       linux-only: true
+      compatibility-highest: true
       mutate-paths: src
       changed-tests-paths: tests/Unit tests/Integration
 
