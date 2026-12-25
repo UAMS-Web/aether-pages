@@ -20,16 +20,14 @@ The views live under `pages/`, so an entry template names one as `pages/<handle>
 
 | Handle | Source file |
 | --- | --- |
-| `account_forgot_password` | `resources/views/pages/account_forgot_password.antlers.html` |
-| `account_login` | `resources/views/pages/account_login.antlers.html` |
-| `account_profile` | `resources/views/pages/account_profile.antlers.html` |
-| `account_register` | `resources/views/pages/account_register.antlers.html` |
 | `category_index` | `resources/views/pages/category_index.antlers.html` |
 | `default` | `resources/views/pages/default.antlers.html` |
 | `department_hub` | `resources/views/pages/department_hub.antlers.html` |
 | `news_home` | `resources/views/pages/news_home.antlers.html` |
 | `news_springboard` | `resources/views/pages/news_springboard.antlers.html` |
 | `page_landing` | `resources/views/pages/page_landing.antlers.html` |
+
+The four account page templates (`account_forgot_password`, `account_login`, `account_profile` and `account_register`) are no longer here: `uams-web/aether-frontend-users` owns them, and a site that renders them needs that add-on, at v0.3.0 or later (the first release carrying them), installed before it updates this one.
 
 The add-on's views folder is added after the site's, so a site view with the same name wins. See the [Task guide](Task-guide.md).
 
