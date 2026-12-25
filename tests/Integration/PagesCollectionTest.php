@@ -25,10 +25,6 @@ const PAGES_BLUEPRINT_HANDLES = [
 ];
 
 const PAGES_VIEWS = [
-    'account_forgot_password',
-    'account_login',
-    'account_profile',
-    'account_register',
     'category_index',
     'default',
     'department_hub',
@@ -77,8 +73,8 @@ it('ships exactly the files the provider serves', function (): void {
     $blueprints = glob(ServiceProvider::collectionBlueprintPath().'/*.yaml');
     $views = glob(ServiceProvider::viewsPath().'/pages/*.antlers.html');
 
-    // Expect the counts the move recorded: 7 blueprints and 10 views
-    expect($blueprints)->toHaveCount(7)->and($views)->toHaveCount(10);
+    // Expect the counts after the account templates moved out: 7 blueprints and 6 views
+    expect($blueprints)->toHaveCount(7)->and($views)->toHaveCount(6);
 });
 
 it('imports the landing page builder field from the page builder add-on, with no host fieldset', function (): void {
