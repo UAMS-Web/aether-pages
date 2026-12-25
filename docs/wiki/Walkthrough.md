@@ -12,7 +12,7 @@ Pick a blueprint, fill in the title, and save. The entry is stored by the site, 
 
 ## 3. View the page
 
-Visit the entry on the front end. An entry's template names one of the ten views under `pages/` (for example `pages/default`), and Statamic resolves it from the site's own `resources/views/` first and from the add-on second. With no copy in the site, the add-on's view renders.
+Visit the entry on the front end. An entry's template names one of the six views under `pages/` (for example `pages/default`), and Statamic resolves it from the site's own `resources/views/` first and from the add-on second. With no copy in the site, the add-on's view renders.
 
 **Note:** the views render through partials such as `layout/article` and `layout/entry-content`, which the site provides. A site without them cannot render these views.
 

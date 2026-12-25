@@ -46,13 +46,32 @@ function statamicHoldViolation(array $lock): ?string
     return 'statamic/cms is not in composer.lock';
 }
 
+/**
+ * The lock as committed at `HEAD`, or the file on disk when `git` cannot read it.
+ *
+ * The shared chain's `compatibility-highest` job raises `statamic/cms` in the runner's working tree
+ * and then runs this suite, so the file on disk there is not the lock the hold is about. The
+ * committed lock is.
+ *
+ * @return string The contents of `composer.lock`.
+ */
+function committedLockContents(): string
+{
+    // Ask git for the committed file, quietly, from the repository root
+    $root = dirname(__DIR__, 2);
+    $committed = shell_exec('git -C '.escapeshellarg($root).' show HEAD:composer.lock 2>/dev/null');
+
+    // Fall back to the file on disk where there is no repository to ask (an installed copy)
+    return is_string($committed) && $committed !== '' ? $committed : (string) file_get_contents($root.'/composer.lock');
+}
+
 it('keeps the locked statamic/cms below 6.44.0', function (): void {
-    // Read composer.lock and confirm it was readable
-    $contents = file_get_contents(dirname(__DIR__, 2).'/composer.lock');
-    expect($contents)->toBeString();
+    // Read the committed composer.lock and confirm it was readable
+    $contents = committedLockContents();
+    expect($contents)->not->toBe('');
 
     // Decode it and expect no violation
-    $lock = json_decode((string) $contents, true, flags: JSON_THROW_ON_ERROR);
+    $lock = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
     expect(statamicHoldViolation((array) $lock))->toBeNull();
 });
 
