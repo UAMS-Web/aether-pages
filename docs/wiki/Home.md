@@ -17,7 +17,7 @@ This wiki holds the documentation: a walkthrough, a task guide, the reference, a
 
 ## Reference
 
-- [Reference](Reference.md): the seven blueprints, the ten views, and what the add-on leaves to the host.
+- [Reference](Reference.md): the seven blueprints, the six views, and what the add-on leaves to the host.
 
 ## Project
 
