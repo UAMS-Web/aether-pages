@@ -14,9 +14,9 @@ A page renders the add-on's markup although the site has a copy of the view, or 
 
 ## A blueprint fails to load a fieldset
 
-A blueprint of the `pages` collection names a fieldset the site does not define (for example an SEO or navigation fieldset).
+A blueprint of the `pages` collection names a fieldset the site does not define (for example a navigation fieldset).
 
-**Cause:** the add-on serves the blueprints but not most of the fieldsets they import. The page builder and `article_with_sets` fieldsets come with `uams-web/aether-page-builder`, and the status fieldset comes with `uams-web/aether-shared`; the site provides the rest.
+**Cause:** the add-on serves the blueprints but not most of the fieldsets they import. The page builder and `article_with_sets` fieldsets come with `uams-web/aether-page-builder`, the status fieldset comes with `uams-web/aether-shared`, and the SEO and sitemap fieldsets come with `uams-web/aether-seo`; the site provides the rest.
 
 **Fix:** add the missing fieldset to the site, or install the add-on that provides it. See [what stays with the host](Reference.md#what-stays-with-the-host).
 

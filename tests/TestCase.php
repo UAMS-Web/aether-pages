@@ -9,6 +9,7 @@ use Statamic\Facades\Fieldset;
 use Statamic\Testing\AddonTestCase;
 use UAMSWeb\Aether\PageBuilder\ServiceProvider as PageBuilderServiceProvider;
 use UAMSWeb\Aether\Pages\ServiceProvider;
+use UAMSWeb\Aether\Seo\ServiceProvider as SeoServiceProvider;
 use UAMSWeb\Aether\Shared\ServiceProvider as SharedServiceProvider;
 
 /**
@@ -79,8 +80,8 @@ abstract class TestCase extends AddonTestCase
     }
 
     /**
-     * Serve the page builder and shared add-ons' fieldsets under their namespaces, as a host that installs
-     * them does, so the `aether-page-builder::` and `aether-shared::` references in this add-on's
+     * Serve the page builder, SEO and shared add-ons' fieldsets under their namespaces, as a host that installs
+     * them does, so the `aether-page-builder::`, `aether-seo::` and `aether-shared::` references in this add-on's
      * blueprints resolve.
      */
     #[\Override]
@@ -89,6 +90,7 @@ abstract class TestCase extends AddonTestCase
         // Boot first, then give the fieldset repository the namespace
         parent::setUp();
         Fieldset::addNamespace('aether-page-builder', \dirname((string) new \ReflectionClass(PageBuilderServiceProvider::class)->getFileName(), 2).'/resources/fieldsets');
+        Fieldset::addNamespace('aether-seo', \dirname((string) new \ReflectionClass(SeoServiceProvider::class)->getFileName(), 2).'/resources/fieldsets');
         Fieldset::addNamespace('aether-shared', \dirname((string) new \ReflectionClass(SharedServiceProvider::class)->getFileName(), 2).'/resources/fieldsets');
     }
 
