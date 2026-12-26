@@ -7,6 +7,7 @@ use Illuminate\View\FileViewFinder;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Fieldset;
 use Statamic\Fields\Blueprint as FieldsBlueprint;
+use Statamic\Fields\Fields;
 use UAMSWeb\Aether\Pages\ServiceProvider;
 
 /**
@@ -204,3 +205,27 @@ it('leaves no blueprint naming the removed status fields, and gives each former 
     // Expect the four blueprints that had "Status and Visibility" to carry the switch
     expect($switched)->toEqualCanonicalizing(['basic_page', 'landing_page', 'child_site_link', 'posts_category_link']);
 });
+
+it('takes the SEO and sitemap fields from the SEO add-on, with no host fieldset', function (string $handle): void {
+    // Collect every fieldset the blueprint imports, without resolving the host's own
+    /** @var FieldsBlueprint $blueprint */
+    $blueprint = Blueprint::in('collections.pages')->get($handle);
+    $imports = [];
+    $contents = $blueprint->contents();
+    array_walk_recursive($contents, function (mixed $value, int|string $key) use (&$imports): void {
+        if ($key === 'import' && is_string($value)) {
+            $imports[] = $value;
+        }
+    });
+
+    // Expect the three namespaced imports, and no bare one a host fieldset would have to answer
+    expect($imports)->toContain('aether-seo::uamsweb_entry_seo_meta', 'aether-seo::uamsweb_entry_seo_robots', 'aether-seo::uamsweb_entry_sitemap')
+        ->and(array_intersect($imports, ['uamsweb_entry_seo_meta', 'uamsweb_entry_seo_robots', 'uamsweb_entry_sitemap']))->toBe([]);
+
+    // Resolve the blueprint's own SEO imports into fields
+    $seo = array_filter($imports, static fn (string $import): bool => str_starts_with($import, 'aether-seo::'));
+    $fields = new Fields(array_map(static fn (string $import): array => ['import' => $import], array_values($seo)));
+
+    // Expect one field from each of the add-on's three fieldsets
+    expect($fields->all()->keys()->all())->toContain('canonical_from_origin', 'robots_index_meta', 'include_in_xml_sitemap');
+})->with(['basic_page', 'landing_page']);
