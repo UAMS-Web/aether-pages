@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Illuminate\View\FileViewFinder;
 use Statamic\Entries\Entry;
@@ -58,6 +59,7 @@ beforeEach(function (): void {
 
     // The host supplies the layout partials; each stub prints only its slot
     $stubs = sys_get_temp_dir().'/aether-pages-hub-views-'.uniqid('', true);
+    $this->stubs = $stubs;
     mkdir($stubs.'/layout', recursive: true);
     file_put_contents($stubs.'/layout/article.antlers.html', '{{ slot }}');
     file_put_contents($stubs.'/layout/entry-content.antlers.html', '{{ slot }}');
@@ -69,6 +71,11 @@ beforeEach(function (): void {
 
     // The posts add-on supplies the tag
     DepartmentHubStubTag::register();
+});
+
+// Runs after a failed test too, so no run leaves its folder behind
+afterEach(function (): void {
+    File::deleteDirectory($this->stubs);
 });
 
 it('leaves an Editors Only person out of the leadership list', function (): void {
